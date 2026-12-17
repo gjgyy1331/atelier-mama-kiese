@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Mama Kiese — couture à Kinshasa (démo)</title>
+<meta name="description" content="Site concept pour un atelier de couture fictif : estimation de prix et prise de rendez-vous.">
+<meta property="og:title" content="Atelier Mama Kiese, site concept">
+<meta property="og:image" content="https://gjgyy1331.github.io/atelier-mama-kiese/screenshots/1-home.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f6b47'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'>K</text></svg>">
+<style>
+  :root { --ink:#2a1d14; --paper:#fbf5ec; --card:#ffffff; --line:#ead9c2; --muted:#7a6a5a; --green:#1f6b47; --gold:#e0a526; --red:#b8402f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--paper); color:var(--ink); line-height:1.7; }
+  a { color:inherit; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+
+  .top { background:var(--green); color:#fff; font-size:.85rem; text-align:center; padding:8px 12px; }
+  header { background:var(--paper); position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; height:72px; }
+  .brand { font-family:Georgia,"Times New Roman",serif; font-size:1.3rem; font-weight:700; text-decoration:none; }
+  .brand small { display:block; font-family:system-ui,sans-serif; font-size:.72rem; color:var(--muted); font-weight:400; letter-spacing:.5px; }
+  nav { display:flex; gap:22px; }
+  nav a { text-decoration:none; color:var(--muted); font-size:.95rem; }
+  nav a:hover { color:var(--ink); }
+  .menu-btn { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--ink); }
+
+  .hero { padding:80px 0 70px; background:linear-gradient(180deg,#fff7ea,var(--paper)); }
+  .hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center; }
+  .hero h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.1rem,4.4vw,3.2rem); line-height:1.15; margin-bottom:18px; }
+  .hero p.lead { color:var(--muted); font-size:1.08rem; margin-bottom:26px; max-width:520px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:10px; font-weight:600; text-decoration:none; border:1px solid transparent; cursor:pointer; font-size:.96rem; font-family:inherit; }
+  .btn-green { background:var(--green); color:#fff; }
+  .btn-green:hover { background:#17553a; }
+  .btn-light { background:#fff; border-color:var(--line); color:var(--ink); }
+  .hero-art { height:340px; border-radius:24px; background:repeating-linear-gradient(45deg,var(--green) 0 22px,var(--gold) 22px 44px,var(--red) 44px 66px); position:relative; box-shadow:0 20px 40px rgba(42,29,20,.12); }
+  .hero-art .tag { position:absolute; left:20px; bottom:20px; background:#fff; padding:12px 16px; border-radius:12px; font-size:.9rem; box-shadow:0 8px 20px rgba(0,0,0,.1); }
+  .hero-art .tag b { display:block; font-family:Georgia,serif; font-size:1.05rem; }
+
+  section.block { padding:72px 0; }
+  .eyebrow { color:var(--red); font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:1.4px; margin-bottom:6px; }
+  h2 { font-family:Georgia,"Times New Roman",serif; font-size:2rem; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:620px; margin-bottom:30px; }
+
+  .svc { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px; }
+  .card img { width:100%; height:200px; object-fit:cover; border-radius:10px; margin-bottom:14px; display:block; }
+  .card .ico { font-size:1.8rem; margin-bottom:8px; }
+  .card h3 { font-size:1.05rem; margin-bottom:6px; }
+  .card p { color:var(--muted); font-size:.94rem; }
+  .card .from { margin-top:12px; font-weight:700; color:var(--green); }
+
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+  .tab { background:#fff; border:1px solid var(--line); padding:9px 16px; border-radius:20px; cursor:pointer; font-family:inherit; color:var(--muted); }
+  .tab.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .pick { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:18px; padding:28px; display:grid; gap:14px; }
+  .panel label { font-size:.88rem; color:var(--muted); display:block; margin-bottom:4px; }
+  .panel select, .panel input { width:100%; padding:11px 12px; border-radius:10px; border:1px solid var(--line); font-family:inherit; background:var(--paper); font-size:.96rem; }
+  .sizes { display:flex; gap:8px; flex-wrap:wrap; }
+  .sz { padding:9px 14px; border-radius:9px; border:1px solid var(--line); background:var(--paper); cursor:pointer; font-family:inherit; }
+  .sz.on { background:var(--green); color:#fff; border-color:var(--green); }
+  .total { font-family:Georgia,serif; font-size:2rem; color:var(--green); }
+  .total small { display:block; font-family:system-ui,sans-serif; font-size:.85rem; color:var(--muted); }
+  .note { font-size:.88rem; color:var(--muted); }
+
+  .days { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; }
+  .day { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center; cursor:pointer; font-family:inherit; }
+  .day small { display:block; color:var(--muted); font-size:.8rem; }
+  .day b { font-size:1.2rem; }
+  .day.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .day.off { opacity:.4; cursor:not-allowed; }
+  .slots { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .slot { padding:9px 14px; border-radius:9px; border:1px solid var(--line); background:#fff; cursor:pointer; font-family:inherit; }
+  .slot.on { background:var(--green); color:#fff; border-color:var(--green); }
+
+  .about { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  .quote { font-family:Georgia,serif; font-size:1.25rem; font-style:italic; border-left:4px solid var(--gold); padding-left:20px; }
+  .quote small { display:block; margin-top:10px; font-family:system-ui,sans-serif; font-style:normal; color:var(--muted); font-size:.9rem; }
+  .values li { list-style:none; padding:8px 0; border-bottom:1px solid var(--line); color:var(--muted); }
+  .values li b { color:var(--ink); }
+
+  .reviews { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .rev { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .rev p { margin-bottom:12px; }
+  .rev b { font-size:.88rem; color:var(--muted); }
+  .stars { color:var(--gold); }
+
+  .visit { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .visit .info p { margin-bottom:12px; color:var(--muted); }
+  .visit .info b { color:var(--ink); }
+  form.rdv { background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px; display:grid; gap:12px; }
+  form.rdv input, form.rdv select, form.rdv textarea { width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font:inherit; background:var(--paper); }
+  form.rdv textarea { min-height:90px; resize:vertical; }
+  .ok { color:var(--green); font-weight:600; min-height:1.4em; }
+
+  footer { background:var(--ink); color:#cdbfae; padding:36px 0; font-size:.88rem; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+  @media (max-width:820px) {
+    nav { display:none; }
+    nav.open { display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:var(--paper); padding:16px 24px; border-bottom:1px solid var(--line); gap:14px; }
+    .menu-btn { display:block; }
+    .hero .wrap, .pick, .about, .visit { grid-template-columns:1fr; }
+    .hero-art { height:240px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">Livraison dans tout Kinshasa · Paiement en deux fois possible · WhatsApp pour les mesures</div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Atelier Mama Kiese<small>Couture à Kinshasa (démo)</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <nav id="nav">
+      <a href="#services">Services</a>
+      <a href="#devis">Devis</a>
+      <a href="#rdv">Rendez-vous</a>
+      <a href="#apropos">Notre histoire</a>
+      <a href="#avis">Avis</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Couture sur mesure</div>
+      <h1>Chaque pièce est coupée pour vous, pas pour un modèle.</h1>
+      <p class="lead">Notre atelier de Gombe travaille le wax, le pagne et les tissus de chez nous depuis plus de dix ans. On prend vos mesures, on fait un essayage, et on ajuste avant la dernière couture.</p>
+      <div class="btns">
+        <a class="btn btn-green" href="#rdv">Prendre rendez-vous</a>
+        <a class="btn btn-light" href="#devis">Estimer mon prix</a>
+      </div>
+    </div>
+    <div class="hero-art" role="img" aria-label="Rayons de tissus wax" style="background:url('assets/tissus.jpg') center/cover no-repeat;">
+      <div class="tag"><b>Mesures gratuites</b>Passez à l'atelier ou envoyez-nous une photo sur WhatsApp</div>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="eyebrow">Nos services</div>
+    <h2>Pour les fêtes, le travail et le quotidien</h2>
+    <p class="sub">Démo : les tarifs et les descriptions sont fictifs.</p>
+    <div class="svc">
+      <div class="card"><img src="assets/robe.jpg" alt="Robe en tissu wax"><h3>Robes de cérémonie</h3><p>Mariage, dot, anniversaire. Broderie et finitions soignées.</p><div class="from">dès 80 $</div></div>
+      <div class="card"><img src="assets/costume.jpg" alt="Essayage d’une veste sur mesure"><h3>Costumes et chemises</h3><p>Coupe ajustée, doublure au choix, boutonnières faites main.</p><div class="from">dès 120 $</div></div>
+      <div class="card"><img src="assets/coupe.jpg" alt="Coupe du tissu aux ciseaux"><h3>Retouches</h3><p>Reprise de taille, fermeture éclair, réparation propre.</p><div class="from">dès 5 $</div></div>
+      <div class="card"><img src="assets/uniforme.jpg" alt="Découpe d’un tissu uni vert"><h3>Uniformes</h3><p>Écoles et entreprises. Commande par lot avec tarif réduit.</p><div class="from">sur devis</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="devis" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow">Estimation</div>
+    <h2>Combien cela coûterait ?</h2>
+    <p class="sub">Choisissez ce que vous voulez. Le prix final dépend du tissu que vous apportez ou choisissez avec nous.</p>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-m="20">Robe simple</button>
+      <button class="tab" data-m="45">Robe de cérémonie</button>
+      <button class="tab" data-m="60">Costume deux pièces</button>
+      <button class="tab" data-m="15">Chemise</button>
+    </div>
+    <div class="pick">
+      <div class="panel">
+        <div>
+          <label>Taille</label>
+          <div class="sizes" id="sizes">
+            <button class="sz" data-s="0">S</button>
+            <button class="sz on" data-s="0">M</button>
+            <button class="sz" data-s="5">L</button>
+            <button class="sz" data-s="10">XL</button>
+          </div>
+        </div>
+        <div>
+          <label for="extra">Options</label>
+          <select id="extra">
+            <option value="0">Aucune</option>
+            <option value="10">Broderie légère (+10 $)</option>
+            <option value="25">Broderie complète (+25 $)</option>
+            <option value="8">Doublure (+8 $)</option>
+          </select>
+        </div>
+        <div>
+          <label for="qty">Nombre de pièces</label>
+          <input id="qty" type="number" min="1" value="1">
+        </div>
+      </div>
+      <div class="panel">
+        <div class="total" id="total">20 $<small>estimation indicative</small></div>
+        <p class="note">Pour un ensemble de plusieurs pièces, nous faisons un petit geste sur le prix. Demandez-nous en passant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="rdv">
+  <div class="wrap visit">
+    <div class="info">
+      <div class="eyebrow">Rendez-vous</div>
+      <h2>Venez essayer</h2>
+      <p>Choisissez un jour et une heure, on vous confirme sur WhatsApp.</p>
+      <p>Adresse : <b>12 avenue de la Démo, Gombe (fictive)</b></p>
+      <p>Téléphone / WhatsApp : <b>+243 000 000 000 (numéro fictif)</b></p>
+      <p>Lundi à samedi, 8h à 18h.</p>
+    </div>
+    <form class="rdv" id="rdvForm">
+      <div>
+        <label>Jour</label>
+        <div class="days" id="days"></div>
+      </div>
+      <div>
+        <label>Heure</label>
+        <div class="slots" id="slots">
+          <button type="button" class="slot">9h00</button>
+          <button type="button" class="slot">10h30</button>
+          <button type="button" class="slot">12h00</button>
+          <button type="button" class="slot">15h00</button>
+          <button type="button" class="slot">16h30</button>
+        </div>
+      </div>
+      <input type="text" name="nom" placeholder="Votre nom" required>
+      <input type="tel" name="tel" placeholder="Téléphone / WhatsApp" required>
+      <select name="service" required>
+        <option value="">Ce que vous voulez faire</option>
+        <option>Robe ou tenue de cérémonie</option>
+        <option>Costume ou chemise</option>
+        <option>Retouches</option>
+        <option>Uniformes</option>
+      </select>
+      <button class="btn btn-green" type="submit">Confirmer le rendez-vous</button>
+      <div class="ok" id="rdvOk"></div>
+    </form>
+  </div>
+</section>
+
+<section class="block" id="apropos" style="padding-top:20px;">
+  <div class="wrap"><img src="assets/couture.jpg" alt="Aiguilles, fil et tissu sur une table de couture" style="width:100%;height:380px;object-fit:cover;border-radius:18px;margin-bottom:34px;"></div>
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">Notre histoire</div>
+      <h2>Une couturière, puis une équipe</h2>
+      <p class="sub" style="margin-bottom:18px;">L'atelier a commencé dans une chambre à Gombe, avec une machine à pédale. Aujourd'hui, nous sommes six, et chacun de nous passe par l'essayage avant qu'une pièce ne sorte.</p>
+      <ul class="values">
+        <li><b>Mesures prises par nous</b>, pas par téléphone</li>
+        <li><b>Un essayage</b> avant la finition</li>
+        <li><b>Paiement en deux fois</b> si besoin</li>
+      </ul>
+    </div>
+    <div class="quote">
+      « Ma robe de mariage a été finie deux jours avant la date, et elle m'allait parfaitement. »
+      <small>— Cliente fictive, Limete</small>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="avis" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="eyebrow">Avis</div>
+    <h2>Ce que disent nos clientes</h2>
+    <p class="sub">Avis fictifs pour la démo.</p>
+    <div class="reviews">
+      <div class="rev"><div class="stars">★★★★★</div><p>« Très bon travail sur le wax. Elles m'ont conseillé une coupe que je n'aurais pas choisie seule, et j'ai adoré. »</p><b>Grâce, Ngaliema</b></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>« Le costume de mon mari est parfait. Le paiement en deux fois nous a bien arrangés. »</p><b>Marie, Lingwala</b></div>
+      <div class="rev"><div class="stars">★★★★☆</div><p>« Les retouches sont rapides. Je viendrais plus tôt le samedi, c'est très demandé. »</p><b>Josué, Kintambo</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Atelier Mama Kiese est une entreprise fictive.</span>
+    <details style="flex-basis:100%"><summary style="cursor:pointer">Crédits photos</summary><p>Photos de Wikimedia Commons, redimensionnées et recadrées. Illustrations : les personnes n'ont aucun lien avec cet atelier fictif.</p><ul style="padding-left:18px"><li><a href="https://commons.wikimedia.org/wiki/File:African_print_fabric_shop.jpg">African print fabric shop</a> — Rebeccananonof, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:African_wax_dress.jpg">African wax dress</a> — Peter_Mfulo, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:TailoringFirstFitFront01.jpg">TailoringFirstFitFront01</a> — SummerWithMorons, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Cutting_fabric_for_tailoring_purposes.jpg">Cutting fabric for tailoring purposes</a> — Martin Hipangwa, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Tailor_Precisely_Cutting_Vibrant_Green_Fabric_for_Sewing.jpg">Tailor Precisely Cutting Vibrant Green Fabric for Sewing</a> — 10kdollz, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Seamstress_at_work_(Unsplash).jpg">Seamstress at work (Unsplash)</a> — Kris Atomic, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li></ul></details>
+  </div>
+</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  let base = 20, sizeAdd = 0;
+
+  function updateTotal() {
+    const extra = +$('extra').value;
+    const q = Math.max(1, parseInt($('qty').value, 10) || 1);
+    $('total').innerHTML = ((base + sizeAdd + extra) * q) + ' $<small>estimation indicative</small>';
+  }
+
+  document.querySelectorAll('#tabs .tab').forEach(b => b.onclick = () => {
+    base = +b.dataset.m;
+    document.querySelectorAll('#tabs .tab').forEach(x => x.classList.toggle('on', x === b));
+    updateTotal();
+  });
+  document.querySelectorAll('#sizes .sz').forEach(b => b.onclick = () => {
+    sizeAdd = +b.dataset.s;
+    document.querySelectorAll('#sizes .sz').forEach(x => x.classList.toggle('on', x === b));
+    updateTotal();
+  });
+  ['extra','qty'].forEach(id => $(id).addEventListener('input', updateTotal));
+
+  // Days: next 7 days, Sunday closed
+  const dayNames = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  const daysEl = $('days');
+  let selectedDay = null;
+  const today = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today); d.setDate(today.getDate() + i + 1);
+    const closed = d.getDay() === 0;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'day' + (closed ? ' off' : '');
+    btn.innerHTML = `<small>${dayNames[d.getDay()]}</small><b>${d.getDate()}</b>`;
+    if (!closed) btn.onclick = () => {
+      selectedDay = d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+      daysEl.querySelectorAll('.day').forEach(x => x.classList.toggle('on', x === btn));
+    };
+    daysEl.appendChild(btn);
+  }
+
+  document.querySelectorAll('#slots .slot').forEach(s => s.onclick = () => {
+    document.querySelectorAll('#slots .slot').forEach(x => x.classList.toggle('on', x === s));
+  });
+
+  $('rdvForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const slot = document.querySelector('#slots .slot.on');
+    if (!selectedDay || !slot) { $('rdvOk').textContent = 'Choisissez un jour et une heure.'; return; }
+    const when = 'pour le ' + selectedDay + ' à ' + slot.textContent;
+    $('rdvOk').textContent = 'Merci ! Demande reçue ' + when + '. (Démo : rien n\'a été envoyé.)';
+    e.target.reset();
+    daysEl.querySelectorAll('.day').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('#slots .slot').forEach(x => x.classList.remove('on'));
+    selectedDay = null;
+  });
+
+  $('menuBtn').onclick = () => $('nav').classList.toggle('open');
+  document.querySelectorAll('#nav a').forEach(a => a.onclick = () => $('nav').classList.remove('open'));
+
+  updateTotal();
+</script>
+</body>
+</html>
